@@ -12,8 +12,9 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Format](https://img.shields.io/badge/format-.fountain%20%7C%20.fdx%20%7C%20PDF%20%7C%20CSV-4E4D48?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6?style=flat-square)
+[![License: MIT](https://img.shields.io/badge/license-MIT-166534?style=flat-square)](LICENSE)
 
-[Screenshots](#screenshots) · [Features](#features) · [Writing Flow](#screenplay-writing-flow) · [File Format](#open-fountain--sidecar-metajson) · [Getting Started](#getting-started) · [Build Installer](#building-the-windows-installer)
+[Download](https://github.com/Faturahman-Dev/DraftDesk/releases/latest) · [Screenshots](#screenshots) · [Features](#features) · [Writing Flow](#screenplay-writing-flow) · [File Format](#open-fountain--sidecar-metajson) · [Getting Started](#getting-started) · [Build Installer](#building-the-windows-installer)
 
 <br />
 
@@ -286,5 +287,6 @@ draftdesk/
 ---
 
 ## License
-https://github.com/Faturahman-Dev/DraftDesk/blob/main/  
+
+This project is licensed under the [MIT License](LICENSE). Copyright (c) 2026 Faturahman.
 
