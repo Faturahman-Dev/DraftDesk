@@ -1,0 +1,391 @@
+/* Screenplay Paper & Industry-Standard Block Formatting */
+
+.paper-zoom-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: fit-content;
+  margin: 0 auto;
+}
+
+.script-paper {
+  position: relative;
+  margin: 0 auto;
+  background-color: var(--paper-bg);
+  color: var(--paper-text);
+  box-shadow: var(--paper-shadow);
+  font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+  font-size: 12pt;
+  line-height: 12pt;
+  transform-origin: top center;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+/* US Letter: 8.5in x 11in, Margins: Top 1in, Bottom 1in, Left 1.5in, Right 1in */
+.script-paper[data-paper='letter'] {
+  width: 8.5in;
+  min-height: 11in;
+  padding: 1in 1in 1in 1.5in;
+}
+
+/* A4: 210mm x 297mm, Equivalent Industry Margins */
+.script-paper[data-paper='a4'] {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 25.4mm 25.4mm 25.4mm 38.1mm;
+}
+
+/* Responsive paper reflow on narrow viewports so zero horizontal overflow occurs (R-03) */
+@media (max-width: 860px) {
+  .script-paper[data-paper='letter'],
+  .script-paper[data-paper='a4'] {
+    width: 100%;
+    max-width: 8.5in;
+    padding: 36px 24px 48px 36px;
+  }
+}
+
+@media (max-width: 540px) {
+  .script-paper[data-paper='letter'],
+  .script-paper[data-paper='a4'] {
+    padding: 24px 16px 40px 20px;
+    font-size: 11pt;
+    line-height: 13.5pt;
+  }
+}
+
+.script-editor-content {
+  position: relative;
+  min-height: 9in;
+  outline: none;
+  z-index: 2;
+}
+
+.script-editor-content:focus-visible {
+  outline: none;
+}
+
+.script-editor-content .ProseMirror {
+  outline: none;
+  min-height: 9in;
+  caret-color: var(--paper-text);
+}
+
+/* Shared screenplay block behavior */
+.script-block {
+  position: relative;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+}
+
+.script-block.is-empty::before {
+  content: attr(data-placeholder);
+  color: var(--paper-muted);
+  opacity: 0.65;
+  pointer-events: none;
+  position: absolute;
+  left: inherit;
+}
+
+/* 1. Scene Heading: Left 1.5" (0 offset), Right 1.0" (0 offset), UPPERCASE */
+.node-scene-heading {
+  padding-left: 0;
+  padding-right: 0;
+  margin-top: 24pt;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.script-paper[data-bold-scenes='false'] .node-scene-heading {
+  font-weight: 400;
+}
+
+/* Draft / Normal seamless continuous view */
+.script-paper[data-draft-mode='true'] {
+  box-shadow: none;
+  border: 1px solid var(--divider);
+}
+
+.script-paper[data-draft-mode='true'] .page-break-overlay {
+  display: none;
+}
+
+/* Optional horizontal inch ruler at top of paper */
+.paper-ruler {
+  position: relative;
+  height: 20px;
+  margin: 0 auto 8px;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--divider);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 8px 2px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 10px;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+/* Dual Dialogue indicator & compact offset */
+.script-block[data-dual-dialogue='true'] {
+  border-left: 2px solid var(--accent);
+  padding-left: 0.35in;
+  margin-left: 2.3in;
+  padding-right: 0.1in;
+}
+
+.node-character[data-dual-dialogue='true']::after {
+  content: ' [DUAL]';
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--accent);
+  vertical-align: middle;
+}
+
+/* Revision Mode right-margin asterisk */
+.script-block[data-revised='true']::after {
+  content: '*';
+  position: absolute;
+  right: -0.45in;
+  top: 0;
+  font-weight: 700;
+  color: var(--accent);
+  user-select: none;
+}
+
+@media (max-width: 860px) {
+  .script-block[data-dual-dialogue='true'] {
+    margin-left: 16%;
+    padding-left: 10px;
+  }
+
+  .script-block[data-revised='true']::after {
+    right: -12px;
+  }
+}
+
+.script-editor-content .ProseMirror > .node-scene-heading:first-child {
+  margin-top: 0;
+}
+
+/* Optional scene numbering in left & right margin gutters */
+.script-paper[data-scene-numbers='true'] .node-scene-heading::before {
+  content: attr(data-scene-number);
+  position: absolute;
+  left: -0.65in;
+  font-weight: 700;
+  color: var(--paper-muted);
+  user-select: none;
+}
+
+.script-paper[data-scene-numbers='true'] .node-scene-heading::after {
+  content: attr(data-scene-number);
+  position: absolute;
+  right: -0.55in;
+  font-weight: 700;
+  color: var(--paper-muted);
+  user-select: none;
+}
+
+@media (max-width: 860px) {
+  .script-paper[data-scene-numbers='true'] .node-scene-heading::before,
+  .script-paper[data-scene-numbers='true'] .node-scene-heading::after {
+    display: none;
+  }
+}
+
+/* 2. Action: Left 1.5", Right 1.0" */
+.node-action {
+  padding-left: 0;
+  padding-right: 0;
+  margin-top: 12pt;
+}
+
+.script-editor-content .ProseMirror > .node-action:first-child {
+  margin-top: 0;
+}
+
+/* 3. Character: Left 3.7" (1.5" margin + 2.2" indent), UPPERCASE */
+.node-character {
+  padding-left: 2.2in;
+  padding-right: 0;
+  margin-top: 12pt;
+  text-transform: uppercase;
+}
+
+/* 4. Parenthetical: Left 3.1" (1.5" + 1.6"), Right 2.5" (1.0" + 1.5") */
+.node-parenthetical {
+  padding-left: 1.6in;
+  padding-right: 1.5in;
+  margin-top: 0;
+}
+
+/* 5. Dialogue: Left 2.5" (1.5" + 1.0"), Right 2.0" (1.0" + 1.0") */
+.node-dialogue {
+  padding-left: 1in;
+  padding-right: 1in;
+  margin-top: 0;
+}
+
+/* 6. Transition: Right-aligned to 7.5" edge, UPPERCASE */
+.node-transition {
+  padding-left: 3.5in;
+  padding-right: 0;
+  margin-top: 12pt;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+/* 7. General / Centered */
+.node-general {
+  padding-left: 0;
+  padding-right: 0;
+  margin-top: 12pt;
+  text-align: center;
+}
+
+.node-general[data-align='left'] {
+  text-align: left;
+}
+
+/* Narrow viewport proportional indentation */
+@media (max-width: 680px) {
+  .node-character {
+    padding-left: 28%;
+  }
+
+  .node-parenthetical {
+    padding-left: 18%;
+    padding-right: 14%;
+  }
+
+  .node-dialogue {
+    padding-left: 12%;
+    padding-right: 10%;
+  }
+
+  .node-transition {
+    padding-left: 35%;
+  }
+}
+
+/* Visual Page Break Guides (screen only) */
+.page-break-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.page-break-guide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--page-break-line);
+  opacity: 0.72;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 2px 0.25in 0 0.2in;
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 10.5pt;
+  color: var(--paper-muted);
+}
+
+.page-break-label {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: var(--paper-muted);
+  background-color: var(--paper-bg);
+  padding: 0 4px;
+  transform: translateY(-9px);
+}
+
+.page-break-number {
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 11.5pt;
+  color: var(--paper-muted);
+  background-color: var(--paper-bg);
+  padding: 0 3px;
+  margin-top: 2px;
+}
+
+/* Find & Replace Inline Highlights */
+.search-match {
+  background-color: rgba(245, 197, 66, 0.42);
+  color: inherit;
+  border-radius: 1px;
+}
+
+.search-match-active {
+  background-color: #1d4e89;
+  color: #ffffff;
+  border-radius: 1px;
+}
+
+/* SmartType Autocomplete Popup */
+.smarttype-popup {
+  position: fixed;
+  min-width: 210px;
+  max-width: 340px;
+  max-height: 210px;
+  overflow-y: auto;
+  background-color: var(--elevated-bg);
+  border: 1px solid var(--control-border);
+  border-radius: 3px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  z-index: 80;
+  padding: 3px 0;
+}
+
+.smarttype-header {
+  padding: 3px 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--divider);
+}
+
+.smarttype-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 5px 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.smarttype-item-active {
+  background-color: var(--accent);
+  color: var(--accent-text);
+}
+
+/* Find & Replace Overlay Bar */
+.find-replace-bar {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  width: min(410px, calc(100% - 24px));
+  padding: 10px;
+  background-color: var(--elevated-bg);
+  border: 1px solid var(--control-border);
+  border-radius: 3px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  z-index: 50;
+}
+
+/* Printable Title Page (hidden on screen, rendered in @media print) */
+.print-title-page {
+  display: none;
+}

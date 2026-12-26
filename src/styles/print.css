@@ -1,0 +1,204 @@
+/* Print & PDF Export Engine (@media print) */
+
+@media print {
+  @page {
+    margin: 1in 1in 1in 1.5in;
+    @top-right {
+      content: counter(page) ".";
+      font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+      font-size: 12pt;
+      color: #000000;
+    }
+  }
+
+  @page :first {
+    @top-right {
+      content: none;
+    }
+  }
+
+  html,
+  body,
+  #root,
+  .classic-shell,
+  .workspace-body,
+  .canvas-viewport,
+  .paper-zoom-wrapper {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+  }
+
+  /* Hide all application chrome and non-printable overlays */
+  .classic-menubar,
+  .classic-toolbar,
+  .ribbon-shell,
+  .outline-bar,
+  .paper-ruler,
+  .split-pane-header,
+  .classic-statusbar,
+  .side-panel,
+  .drawer-backdrop,
+  .notice-banner,
+  .find-replace-bar,
+  .smarttype-popup,
+  .page-break-overlay,
+  .modal-backdrop,
+  .cards-board,
+  .shotlist-container {
+    display: none !important;
+  }
+
+  /* Dedicated Shot List PDF Print Mode */
+  body[data-print-mode='shotlist'] .print-title-page,
+  body[data-print-mode='shotlist'] .script-paper,
+  body[data-print-mode='shotlist'] .split-container {
+    display: none !important;
+  }
+
+  body[data-print-mode='shotlist'] .print-shotlist-sheet {
+    display: block !important;
+    width: 100%;
+    color: #000000 !important;
+    background: #ffffff !important;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 10pt;
+  }
+
+  .print-shotlist-sheet table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16pt;
+  }
+
+  .print-shotlist-sheet th,
+  .print-shotlist-sheet td {
+    border: 1px solid #444444;
+    padding: 4pt 6pt;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .print-shotlist-sheet th {
+    background-color: #efefef !important;
+    font-weight: 700;
+  }
+
+  /* Print Title Page on its own sheet when populated */
+  .print-title-page[data-has-content='true'] {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 9in;
+    width: 100%;
+    font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+    font-size: 12pt;
+    line-height: 14pt;
+    color: #000000 !important;
+    background: #ffffff !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-title-center {
+    margin-top: 3.1in;
+    text-align: center;
+  }
+
+  .print-title-main {
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: underline;
+    margin-bottom: 18pt;
+  }
+
+  .print-title-meta {
+    margin-bottom: 12pt;
+    white-space: pre-wrap;
+  }
+
+  .print-title-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24pt;
+    margin-top: auto;
+    padding-bottom: 0.2in;
+  }
+
+  .print-title-contact {
+    text-align: left;
+    white-space: pre-wrap;
+  }
+
+  .print-title-draft {
+    text-align: right;
+    white-space: pre-wrap;
+  }
+
+  /* Screenplay body sheet resets for physical print page margins */
+  .script-paper {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt !important;
+    line-height: 12pt !important;
+  }
+
+  .script-editor-content,
+  .script-editor-content .ProseMirror {
+    min-height: 0 !important;
+    color: #000000 !important;
+  }
+
+  .script-block.is-empty::before {
+    display: none !important;
+  }
+
+  .search-match,
+  .search-match-active {
+    background: transparent !important;
+    color: #000000 !important;
+  }
+
+  /* Orphan Heading & Character Protection */
+  .node-scene-heading {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: #000000 !important;
+  }
+
+  .node-character {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: #000000 !important;
+  }
+
+  .node-parenthetical {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: #000000 !important;
+  }
+
+  .node-dialogue,
+  .node-action {
+    orphans: 2;
+    widows: 2;
+    color: #000000 !important;
+  }
+
+  .node-transition,
+  .node-general {
+    color: #000000 !important;
+  }
+}
