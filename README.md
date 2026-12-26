@@ -287,4 +287,3 @@ draftdesk/
 
 ## License
 
-Add your preferred open-source license file (such as `MIT`) before publishing to GitHub.
