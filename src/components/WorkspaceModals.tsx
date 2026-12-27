@@ -710,7 +710,7 @@ export const WorkspaceModals: React.FC<WorkspaceModalsProps> = ({ editor }) => {
               <div className="flex items-center gap-3">
                 <BrandMarkIcon size={32} />
                 <div>
-                  <div className="text-[15px] font-semibold">DraftDesk v1.1.0</div>
+                  <div className="text-[15px] font-semibold">DraftDesk v1.1.1</div>
                   <div className="text-[12px]" style={{ color: 'var(--text-secondary)' }}>
                     Classic offline-first screenwriting &amp; shot planning desktop app
                   </div>

@@ -143,6 +143,11 @@ fn write_script_file(path: String, content: String) -> Result<(), String> {
     fs::write(&path, content).map_err(|e| format!("Could not write file '{path}': {e}"))
 }
 
+#[tauri::command]
+fn write_binary_file(path: String, bytes: Vec<u8>) -> Result<(), String> {
+    fs::write(&path, bytes).map_err(|e| format!("Could not write binary file '{path}': {e}"))
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -156,7 +161,8 @@ pub fn run() {
             clear_autosave_snapshot,
             read_script_file,
             read_optional_file,
-            write_script_file
+            write_script_file,
+            write_binary_file
         ])
         .run(tauri::generate_context!())
         .expect("error while running DraftDesk");

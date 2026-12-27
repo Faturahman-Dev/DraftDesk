@@ -41,6 +41,7 @@ import {
   SAMPLE_SCRIPT_FILENAME,
   SAMPLE_SIDECAR_META,
 } from './lib/sampleScript';
+import { generateScreenplayPdf, generateShotListPdf } from './lib/pdfExport';
 import { exportShotListCsv } from './lib/shotListExport';
 import { extractSmartTypeAndCharacters } from './lib/smartTypeExtractor';
 import {
@@ -52,6 +53,7 @@ import {
   openScriptDialog,
   saveAppConfig,
   saveAutosaveSnapshot,
+  savePdfDialog,
   saveScriptAsDialog,
   writeScriptToPath,
 } from './lib/tauriFs';
@@ -741,22 +743,51 @@ export const App: React.FC = () => {
   }, [flashNotice]);
 
   const handlePrintScriptPdf = useCallback(() => {
-    const store = useScriptStore.getState();
-    store.setPrintMode('script');
-    if (store.viewMode !== 'page' && store.viewMode !== 'draft') {
-      store.setViewMode('page');
-    }
-    window.setTimeout(() => window.print(), 120);
-  }, []);
+    if (!editor) return;
+    void (async () => {
+      const store = useScriptStore.getState();
+      try {
+        const pdfBytes = await generateScreenplayPdf(editor.getJSON(), store.titlePage, {
+          paperSize: store.paperSize,
+          boldSceneHeadings: store.boldSceneHeadings,
+          showSceneNumbers: store.showSceneNumbers,
+        });
+        const baseName = store.fileName.replace(/\.[^.]+$/, '') + '.pdf';
+        const saved = await savePdfDialog(baseName, pdfBytes);
+        if (saved) {
+          flashNotice(`Exported ${saved.name}`);
+        }
+      } catch (err) {
+        store.setErrorMessage(
+          err instanceof Error ? err.message : 'Failed to generate screenplay PDF.'
+        );
+      }
+    })();
+  }, [editor, flashNotice]);
 
   const handlePrintShotListPdf = useCallback(() => {
-    const store = useScriptStore.getState();
-    store.setPrintMode('shotlist');
-    window.setTimeout(() => {
-      window.print();
-      window.setTimeout(() => useScriptStore.getState().setPrintMode('script'), 400);
-    }, 100);
-  }, []);
+    void (async () => {
+      const store = useScriptStore.getState();
+      try {
+        const pdfBytes = await generateShotListPdf(
+          store.scenes,
+          store.shotLists,
+          store.titlePage,
+          store.fileName,
+          store.paperSize
+        );
+        const baseName = store.fileName.replace(/\.[^.]+$/, '') + '-shotlist.pdf';
+        const saved = await savePdfDialog(baseName, pdfBytes);
+        if (saved) {
+          flashNotice(`Exported ${saved.name}`);
+        }
+      } catch (err) {
+        store.setErrorMessage(
+          err instanceof Error ? err.message : 'Failed to generate Shot List PDF.'
+        );
+      }
+    })();
+  }, [flashNotice]);
 
   const handleJumpToPos = useCallback(
     (pos: number) => {

@@ -1,20 +1,9 @@
 /* Print & PDF Export Engine (@media print) */
 
 @media print {
+  /* Margin 0 disables Chromium/WebView2 default header (document title) and footer (tauri.localhost) watermarks */
   @page {
-    margin: 1in 1in 1in 1.5in;
-    @top-right {
-      content: counter(page) ".";
-      font-family: 'Courier Prime', 'Courier New', Courier, monospace;
-      font-size: 12pt;
-      color: #000000;
-    }
-  }
-
-  @page :first {
-    @top-right {
-      content: none;
-    }
+    margin: 0;
   }
 
   html,
@@ -94,11 +83,12 @@
     display: flex !important;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 9in;
+    min-height: 100vh;
     width: 100%;
+    padding: 1.2in 1.2in 1in 1.2in;
     font-family: 'Courier Prime', 'Courier New', Courier, monospace;
-    font-size: 12pt;
-    line-height: 14pt;
+    font-size: 13pt;
+    line-height: 18pt;
     color: #000000 !important;
     background: #ffffff !important;
     break-after: page;
@@ -106,18 +96,24 @@
   }
 
   .print-title-center {
-    margin-top: 3.1in;
+    margin-top: 2.3in;
     text-align: center;
   }
 
   .print-title-main {
+    font-size: 22pt;
+    line-height: 28pt;
     font-weight: 700;
     text-transform: uppercase;
-    text-decoration: underline;
-    margin-bottom: 18pt;
+    padding-bottom: 10pt;
+    border-bottom: 1.2pt solid #333333;
+    display: inline-block;
+    margin-bottom: 24pt;
   }
 
   .print-title-meta {
+    font-size: 14pt;
+    line-height: 20pt;
     margin-bottom: 12pt;
     white-space: pre-wrap;
   }
@@ -128,7 +124,10 @@
     align-items: flex-end;
     gap: 24pt;
     margin-top: auto;
-    padding-bottom: 0.2in;
+    padding-top: 12pt;
+    border-top: 0.6pt solid #999999;
+    font-size: 11.5pt;
+    line-height: 15pt;
   }
 
   .print-title-contact {
@@ -141,11 +140,11 @@
     white-space: pre-wrap;
   }
 
-  /* Screenplay body sheet resets for physical print page margins */
+  /* Screenplay body sheet preserves industry margins while @page margin stays 0 */
   .script-paper {
     width: 100% !important;
     min-height: 0 !important;
-    padding: 0 !important;
+    padding: 1in 1in 1in 1.5in !important;
     margin: 0 !important;
     box-shadow: none !important;
     transform: none !important;

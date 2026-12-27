@@ -1,6 +1,6 @@
 [package]
 name = "draftdesk"
-version = "1.1.0"
+version = "1.1.1"
 description = "Classic offline-first screenwriting desktop application using the open Fountain format."
 authors = ["DraftDesk"]
 edition = "2021"

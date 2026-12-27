@@ -263,3 +263,42 @@ export async function saveScriptAsDialog(
   triggerBrowserDownload(ensuredName, content, mime);
   return { path: ensuredName, name: ensuredName };
 }
+
+export async function savePdfDialog(
+  defaultFileName: string,
+  pdfBytes: Uint8Array
+): Promise<{ path: string; name: string } | null> {
+  const ensuredName = defaultFileName.toLowerCase().endsWith('.pdf')
+    ? defaultFileName
+    : `${defaultFileName.replace(/\.[^.]+$/, '')}.pdf`;
+
+  if (isTauriRuntime()) {
+    const [{ save }, { invoke }] = await Promise.all([
+      import('@tauri-apps/plugin-dialog'),
+      import('@tauri-apps/api/core'),
+    ]);
+    const targetPath = await save({
+      title: 'Export PDF',
+      defaultPath: ensuredName,
+      filters: [{ name: 'PDF Document', extensions: ['pdf'] }],
+    });
+    if (!targetPath) return null;
+    await invoke('write_binary_file', {
+      path: targetPath,
+      bytes: Array.from(pdfBytes),
+    });
+    return { path: targetPath, name: extractFileName(targetPath) };
+  }
+
+  // Browser preview fallback
+  const blob = new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = ensuredName;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return { path: ensuredName, name: ensuredName };
+}
